@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yuhua Village Hawker Centre Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #fffaf0, #fdf6e3);
+      color: #333;
+      scroll-behavior: smooth; /* Smooth scrolling */
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      color: #e67e22;
+      margin-bottom: 15px;
+      font-size: 2.2rem;
+      text-shadow: 1px 1px 2px #ffe5b4;
+    }
+
+    .instructions {
+      background: #fff8dc;
+      border-left: 6px solid #f39c12;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .instructions ul {
+      margin: 6px 0 0 20px;
+      padding: 0;
+    }
+
+    /* Clickable zone panels */
+    .zone-panels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .zone-panel {
+      flex: 1 1 200px;
+      background: #fff8f0;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zone-panel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    .zone-panel h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .zone-panel p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    /* Highlight effect */
+    .highlight {
+      animation: highlightZone 2s ease;
+    }
+
+    @keyframes highlightZone {
+      0% { box-shadow: 0 0 0px rgba(255,165,0,0); }
+      50% { box-shadow: 0 0 20px 5px rgba(255,165,0,0.8); }
+      100% { box-shadow: 0 0 0px rgba(255,165,0,0); }
+    }
+
+    /* Floating legend */
+    .legend {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ffffffcc;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 220px;
+      z-index: 1000;
+    }
+
+    .legend div {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .legend div span.color-box {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    .legend div span.icon {
+      font-size: 1rem;
+    }
+
+    .noodle { background: #e41a1c; }
+    .rice { background: #377eb8; }
+    .drinks { background: #ff7f00; }
+    .halal { background: #4daf4a; }
+
+    p.note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* Subtle food pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://cdn.pixabay.com/photo/2016/03/05/22/20/food-1238615_1280.png') repeat;
+      opacity: 0.02;
+      z-index: -1;
+    }
+
+    @media (max-width: 600px) {
+      h2 { font-size: 1.6rem; }
+      .instructions { font-size: 0.9rem; }
+      .legend { max-width: 160px; font-size: 0.8rem; padding: 10px; }
+      .zone-panels { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Yuhua Village Market & Hawker Centre</h2>
+
+  <div class="instructions" aria-label="Instructions for using the Yuhua Village Hawker Centre map">
+    <strong>How to Use the Map:</strong><br>
+    - Zoom in/out to explore the hawker centre.<br>
+    - Click on markers to view zone info and popular stalls.<br>
+    - Click on a zone panel to scroll and highlight that zone on the map.<br>
+    - Colored markers represent zones:
+    <ul>
+      <li>Red – Noodle Stalls</li>
+      <li>Blue – Rice Dishes</li>
+      <li>Orange – Drinks & Desserts</li>
+      <li>Green – General Merchandise Stores</li>
+    </ul>
+    - Facilities like toilets and seating areas are also marked.
+  </div>
+
+  <!-- Clickable zone panels -->
+  <div class="zone-panels">
+    <div class="zone-panel" onclick="highlightMap('Zone A – Noodles')">
+      <span class="icon">🍜</span>
+      <div>
+        <h3>Zone A – Noodles</h3>
+        <p>North side: Laksa, Wanton Mee, Fishball Noodles</p>
+      </div>
+    </div>
+    <div class="zone-panel" onclick="highlightMap('Zone B – Rice')">
+      <span class="icon">🍚</span>
+      <div>
+        <h3>Zone B – Rice</h3>
+        <p>Central area: Chicken Rice, Fried Rice, Claypot Rice</p>
+      </div>
+    </div>
+    <div class="zone-panel" onclick="highlightMap('Zone C – Drinks')">
+      <span class="icon">🥤</span>
+      <div>
+        <h3>Zone C – Drinks</h3>
+        <p>Near entrance: Teh Tarik, Fresh Juices, Desserts</p>
+      </div>
+    </div>
+    <div class="zone-panel" onclick="highlightMap('Zone D – General Merchandise')">
+      <span class="icon">🛍️</span>
+      <div>
+        <h3>Zone D – General Merchandise</h3>
+        <p>Southeast corner: Snacks, Household Items</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embed Google My Maps -->
+  <iframe id="hawkerMap" src="https://www.google.com/maps/d/embed?mid=19xLdGAShD_dLGypUIK8ItGtbFI6VulU&usp=sharing"></iframe>
+
+  <p class="note">
+    Markers and zones are manually plotted to help visitors navigate the hawker centre efficiently.
+  </p>
+</div>
+
+<!-- Floating legend -->
+<div class="legend" aria-label="Zone legend for the map">
+  <div><span class="color-box noodle"></span>🍜 Zone A – Noodles</div>
+  <div><span class="color-box rice"></span>🍚 Zone B – Rice</div>
+  <div><span class="color-box drinks"></span>🥤 Zone C – Drinks</div>
+  <div><span class="color-box halal"></span>🛍️ Zone D – General Merchandise</div>
+</div>
+
+<script>
+  function highlightMap(zoneName) {
+    const mapFrame = document.getElementById('hawkerMap');
+    // Scroll to map
+    mapFrame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Add highlight animation
+    mapFrame.classList.add('highlight');
+    
+    // Remove highlight after 2 seconds
+    setTimeout(() => {
+      mapFrame.classList.remove('highlight');
+    }, 2000);
+    
+    console.log('Highlighted zone:', zoneName); // For debugging / optional
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
